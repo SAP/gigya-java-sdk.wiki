@@ -25,6 +25,72 @@ Making API calls requires an **API Key** and a **Secret Key** that are obtained 
 
 The first interaction with SAP Customer Data Cloud must always be logging in. If the user is not logged in, you cannot access their social profile nor perform social activities, such as setting their status. Sending requests requires an identified SAP Customer Data Cloud user (the identification of whom is performed using the UID parameter) with an active session. A user session is created when a user logs in via the SAP Customer Data Cloud service. Log users in through your client application using our JavaScript Web SDK methods: [socialize.login](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4176b0ef70b21014bbc5a10ce4041860.html), [socialize.notifyLogin](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/41773d6170b21014bbc5a10ce4041860.html), or using our ready made [Login Add-on](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/417916f470b21014bbc5a10ce4041860.html).
 
-
-
 To learn more about the login process, see [Social Login](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4172d0a670b21014bbc5a10ce4041860.html).
+
+## Sending a Request
+
+After you have logged in the user, you may use the GSRequest class to access the user profile and perform various activities, see [Reference Library](https://help.sap.com/doc/bc5e28aacc3843b983c866140f2c7c09/GIGYA/en-US/index.html) for more information. This is implemented using GSRequest's send method. The following code sends a request to retrieve the current user's account details.
+
+## Sample Requests
+
+```
+class Program {
+
+    public static void main(String[] args) {
+
+    //Define the API-Key and Secret key (the keys can be obtained from your site setup page on Gigya's website).
+    final String apiKey = "PUT-YOUR-APIKEY-HERE";
+    final String secretKey = "PUT-YOUR-SECRET-KEY-HERE";
+    final String userKey = "PUT-YOUR-USER/APPLICATION-KEY-HERE";
+
+    String apiMethod = "accounts.getAccountInfo";
+    GSRequest request = new GSRequest(apiKey, secretKey, apiMethod, null, true, userKey);
+
+    request.setParam("UID","Enter-A-Valid-UID-Here");
+    request.setParam("include","identities-active,identities-all,identities-global,loginIDs,emails,profile,data, password,lastLoginLocation, regSource,irank,rba,subscriptions,userInfo");
+    request.setParam("extraProfileFields","languages,address,phones, education, honors, publications,  patents, certifications, professionalHeadline, bio, industry, specialties, work, skills, religion, politicalView, interestedIn, relationshipStatus, hometown, favorites, followersCount, followingCount, username, locale, verified, timezone, likes, samlData");
+
+
+    GSResponse response = request.send();
+
+
+    if(response.getErrorCode()==0)
+        {
+            System.out.println("success!");
+        }
+    else
+        {
+            System.out.println("Uh-oh, we got the following error: " + response.getLog());
+        }
+
+    }
+}
+```
+
+## Step 1: Defining the Request
+
+Create a GSRequest instance:
+
+```string method = "accounts.getAccountInfo";
+GSRequest request = new GSRequest(apiKey, secretKey, apiMethod, null, true, userKey);
+```
+
+The parameters of the GSRequest constructor are:
+
+1. apiKey
+2. secretKey - The secret that corresponds to the userKey used in the request
+3. method - the SAP Customer Data Cloud API method to call, including namespace. For example: 'socialize.getUserInfo'. Refer to [REST API reference](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/41735f5270b21014bbc5a10ce4041860.html) for the list of available methods.
+
+## Step 2: Adding Parameters
+
+After creating the **GSRequest** object, use the setParam method to add parameters to the request:
+
+```request.setParam("param1", "value1");
+request.setParam("param2", "value2");
+request.setParam("param3", "value3");
+...
+```
+
+When a parameter is a complex object, use the **GSObject** class. See example in the Appendix below.
+
+> **Note** In the [REST API reference](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/41735f5270b21014bbc5a10ce4041860.html) you may find the list of available SAP Customer Data Cloud API methods and the list of parameters per method.
