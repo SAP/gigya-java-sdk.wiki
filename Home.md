@@ -17,3 +17,14 @@ If you are upgrading from a former version, make sure to read the SDK's [Change 
 3. [Use SAP Customer Data Cloud's API - Send Requests](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4161e13770b21014bbc5a10ce4041860.html#topicID2__Sending_Requests)
 4. [Optional - Incorporate security measures](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4161e13770b21014bbc5a10ce4041860.html#topicID2__Opt_Incorporating_Security_Measures)
 
+## Obtaining SAP Customer Data Cloud's API Key and Secret Key
+
+Making API calls requires an **API Key** and a **Secret Key** that are obtained from the [Dashboard](https://help.sap.com/docs/link-disclaimer?site=https%3A%2F%2Fconsole.gigya.com) section on the SAP Customer Data Cloud website. The **Secret Key** must be kept secret and never transmitted to an untrusted client or over insecure networks. The **API Key** and the **Secret Key** are required parameters in each request (further ahead in this document you will find guidance for sending requests).
+
+## Logging in the User
+
+The first interaction with SAP Customer Data Cloud must always be logging in. If the user is not logged in, you cannot access their social profile nor perform social activities, such as setting their status. Sending requests requires an identified SAP Customer Data Cloud user (the identification of whom is performed using the UID parameter) with an active session. A user session is created when a user logs in via the SAP Customer Data Cloud service. Log users in through your client application using our JavaScript Web SDK methods: [socialize.login](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4176b0ef70b21014bbc5a10ce4041860.html), [socialize.notifyLogin](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/41773d6170b21014bbc5a10ce4041860.html), or using our ready made [Login Add-on](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/417916f470b21014bbc5a10ce4041860.html).
+
+
+
+To learn more about the login process, see [Social Login](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4172d0a670b21014bbc5a10ce4041860.html).
