@@ -2,7 +2,7 @@
 
 The Java SDK provides an interface for the SAP Customer Data Cloud API. The library makes it simple to integrate SAP Customer Data Cloud services in your Java project.
 
-This document is a practical step-by-step guide for programmers who wish to integrate the SAP Customer Data Cloud service into their Java project. Follow the steps below to get started, and use the [Reference Library](./gigya-java-sdk/wiki/Change-Log) while implementing.
+This document is a practical step-by-step guide for programmers who wish to integrate the SAP Customer Data Cloud service into their Java project. Follow the steps below to get started, and use the [Reference Library](tbd) while implementing.
 
 ## Library Guide
 
