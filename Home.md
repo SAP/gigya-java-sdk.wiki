@@ -94,3 +94,20 @@ request.setParam("param3", "value3");
 When a parameter is a complex object, use the **GSObject** class. See example in the Appendix below.
 
 > **Note** In the [REST API reference](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/41735f5270b21014bbc5a10ce4041860.html) you may find the list of available SAP Customer Data Cloud API methods and the list of parameters per method.
+
+## Step 3: Sending the Request
+
+Execute GSRequest's send method:
+
+```
+GSResponse response = request.send();
+```
+
+The method returns a GSResponse object, which is handled in the next step.
+
+> **Note** By default, requests to the SAP Customer Data Cloud API are sent using the "us1.gigya.com" domain. If your site has been set up to use another of SAP Customer Data Cloud's data centers, you must specify that the request should be sent to that specific data center and add the following line of code before calling the Send method:
+
+```
+request.setAPIDomain("<Data_Center>");
+```
+If you are not sure of your site's data center, see [Finding Your Data Center](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/41573b6370b21014bbc5a10ce4041860.html).
