@@ -155,3 +155,41 @@ Signature validation is only necessary and supported when validating the signatu
 The SAP Customer Data Cloud service supports a mechanism to verify the authenticity of the SAP Customer Data Cloud processes, to prevent fraud. When SAP Customer Data Cloud sends you information about a user, your server needs to know that it is actually coming from SAP Customer Data Cloud. For this reason, SAP Customer Data Cloud attaches a cryptographic signature to the responses that include user information. We highly recommend validating the signature. The **SigUtils** class is a utility class for generating and validating signatures.
 
 For example, SAP Customer Data Cloud signs the [socialize.getUserInfo](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/417637a470b21014bbc5a10ce4041860.html) method response. The following code validates the signature received with the 'socialize.getUserInfo' method response:
+
+```
+// Handle 'getUserInfo' response
+if (response.getErrorCode() == 0) {
+    // SUCCESS! response status = OK
+    // Validate the signature
+    bool valid = SigUtils.validateUserSignature(response.getString("UID", ""), response.getString("signatureTimestamp", ""),
+        secretKey, response.getString("UIDSignature", ""));
+    if (valid)
+        System.out.println("signature is valid");
+    else
+        System.out.println("Fraud!!!");
+}
+```
+
+The parameters of the [validateUserSignature](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4161ce3470b21014bbc5a10ce4041860.html) method are:
+
+1. UID - the user's unique ID
+2. signatureTimestamp - The GMT time of the response in UNIX time format (i.e. the number of seconds since Jan. 1st 1970). The method validates that the timestamp is within five minutes of the current time on your server.
+3. secretKey - The key to verification is your partner's "**Secret Key**". Your secret key (provided in BASE64 encoding) is located at the bottom of the [Dashboard](https://help.sap.com/docs/link-disclaimer?site=https%3A%2F%2Fconsole.gigya.com) section on SAP Customer Data Cloud's website (Read more above).
+4. UIDSignature - the cryptographic signature.
+
+All the parameters, with the exception of the secretKey, should be taken from the 'User' object received with the 'getUserInfo' method response.
+
+The method returns a Boolean value, signifying if the signature is valid or not.
+
+In a similar fashion, when using the 'getFriendsInfo' method, the method response includes a collection of 'Friend' objects. Each [Friend object](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/415789af70b21014bbc5a10ce4041860.html) will be signed with a cryptographic signature. To verify the signature of a friend object, use the [validateFriendSignature](https://help.sap.com/docs/link-disclaimer?site=http%3A%2F%2Fwikifiles.gigya.com%2FSDKs%2FJava%2Fdoc%2Fcom%2Fgigya%2Fsocialize%2FSigUtils.html%23validateFriendSignature%28java.lang.String%2C%2520java.lang.String%2C%2520java.lang.String%2C%2520java.lang.String%2C%2520java.lang.String%29) method.
+
+## Sending Requests over HTTPS
+
+To send requests to the SAP Customer Data Cloud service using SSL, set the request to use HTTPS:
+
+When creating a **GSRequest** object, set the useHTTPS Boolean parameter to be true.
+
+```
+boolean useHTTPS = true; // send the request over HTTPS
+GSRequest request = new GSRequest(apiKey, secretKey, method, useHTTPS);
+```
