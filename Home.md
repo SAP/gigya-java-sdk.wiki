@@ -103,11 +103,55 @@ Execute GSRequest's send method:
 GSResponse response = request.send();
 ```
 
-The method returns a GSResponse object, which is handled in the next step.
+The method returns a **GSResponse** object, which is handled in the next step.
 
 > **Note** By default, requests to the SAP Customer Data Cloud API are sent using the "us1.gigya.com" domain. If your site has been set up to use another of SAP Customer Data Cloud's data centers, you must specify that the request should be sent to that specific data center and add the following line of code before calling the Send method:
 
+> ```
+>request.setAPIDomain("<Data_Center>");
+>```
+>If you are not sure of your site's data center, see [Finding Your Data Center](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/41573b6370b21014bbc5a10ce4041860.html).
+
+See the [Reference Library](https://help.sap.com/doc/bc5e28aacc3843b983c866140f2c7c09/GIGYA/en-US/index.html) documentation for more information.
+
+## Step 4: Handling the Response
+
+Use the GSResponse object to check the status of the response, and to receive response data:
+
 ```
-request.setAPIDomain("<Data_Center>");
+if (response.getErrorCode() == 0) { // SUCCESS! response status = OK
+    System.out.println("Success in setStatus operation.");
+} else { // Error
+    System.out.println("Got error on setStatus: " + response.getLog());
+}
 ```
-If you are not sure of your site's data center, see [Finding Your Data Center](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/41573b6370b21014bbc5a10ce4041860.html).
+
+The **GSResponse** object includes data fields. For each request method, the response data fields are different. Refer to [REST API reference](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/41735f5270b21014bbc5a10ce4041860.html) for the list of response data fields per method.
+
+For example - handling a [socialize.getUserInfo](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/417637a470b21014bbc5a10ce4041860.html) response:
+
+The response of 'socialize.getUserInfo' includes a 'user' object.
+
+```
+// Sending 'socialize.getUserInfo' request
+GSRequest request = new GSRequest(apiKey, secretKey, "socialize.getUserInfo", false);
+request.setParam("uid", "PUT-UID-HERE"); // set the "uid" parameter to user's ID
+GSResponse response = request.send();
+// Handle 'getUserInfo' response
+if (response.getErrorCode() == 0) {
+    // SUCCESS! response status = OK
+    String nickname = response.getString("nickname", "");
+    int age = response.getInt("age", 0);
+    System.out.println("User name: " + nickname + "; The user's age: " + age);
+} else {
+    System.out.println("Got error on getUserInfo: " + response.getLog());
+}
+```
+
+## Validating Signatures
+
+Signature validation is only necessary and supported when validating the signature of a response that was received on the client side and then passed to the server. Server-to-server calls do not contain the **UIDSignature** or **signatureTimestamp** properties in the response.
+
+The SAP Customer Data Cloud service supports a mechanism to verify the authenticity of the SAP Customer Data Cloud processes, to prevent fraud. When SAP Customer Data Cloud sends you information about a user, your server needs to know that it is actually coming from SAP Customer Data Cloud. For this reason, SAP Customer Data Cloud attaches a cryptographic signature to the responses that include user information. We highly recommend validating the signature. The **SigUtils** class is a utility class for generating and validating signatures.
+
+For example, SAP Customer Data Cloud signs the [socialize.getUserInfo](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/417637a470b21014bbc5a10ce4041860.html) method response. The following code validates the signature received with the 'socialize.getUserInfo' method response:
