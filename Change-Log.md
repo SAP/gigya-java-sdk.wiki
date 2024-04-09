@@ -72,5 +72,5 @@ Enabled GZIP compression.
 
 ## Version 2.13.4.1 - 28 Aug 2011
 
-*Fixed Facebook Single Sign-on permission bug.
-*Improved nonce generator to handle rare case of subsequent calls generating same nonce.
+* Fixed Facebook Single Sign-on permission bug.
+* Improved nonce generator to handle rare case of subsequent calls generating same nonce.
