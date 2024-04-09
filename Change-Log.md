@@ -42,7 +42,7 @@
 
 ## Version 2.15.4 - 09 Sep 2013
 
-* _userKey_ - A new optional parameter in [GSRequest](https://help.sap.com/docs/link-disclaimer?site=http%3A%2F%2Fwikifiles.gigya.com%2FSDKs%2FJava%2Fdoc%2Fcom%2Fgigya%2Fsocialize%2FGSRequest.html) constructor. A key of an admin user with extra permissions.
+* _**userKey**_ - A new optional parameter in [GSRequest](https://help.sap.com/docs/link-disclaimer?site=http%3A%2F%2Fwikifiles.gigya.com%2FSDKs%2FJava%2Fdoc%2Fcom%2Fgigya%2Fsocialize%2FGSRequest.html) constructor. A key of an admin user with extra permissions.
 * Bug fixes.
 
 ## Version 2.15.3 - 22 Apr 2013
@@ -53,7 +53,7 @@
 
 ## Version 2.15.2 - 06 Nov 2012
 
-[GSRequest.setAPIDomain](https://help.sap.com/docs/link-disclaimer?site=http%3A%2F%2Fwikifiles.gigya.com%2FSDKs%2FJava%2Fdoc%2Fcom%2Fgigya%2Fsocialize%2FGSRequest.html%23setAPIDomain%28java.lang.String%29) - new method that provides the option to specify a data center to be used for making API calls. For example: "eu1.gigya.com" for Europe data center.
+[GSRequest.setAPIDomain](https://help.sap.com/docs/link-disclaimer?site=http%3A%2F%2Fwikifiles.gigya.com%2FSDKs%2FJava%2Fdoc%2Fcom%2Fgigya%2Fsocialize%2FGSRequest.html%23setAPIDomain%28java.lang.String%29) - new method that provides the option to specify a **data center** to be used for making API calls. For example: "eu1.gigya.com" for Europe data center.
 
 ## Version 2.15.1 - 28 Aug 2012
 
@@ -63,7 +63,7 @@
 ## Version 2.15 - 17 Apr 2012
 
 * [SigUtils.getDynamicSessionSignature](https://help.sap.com/docs/link-disclaimer?site=http%3A%2F%2Fwikifiles.gigya.com%2FSDKs%2FJava%2Fdoc%2Fcom%2Fgigya%2Fsocialize%2FSigUtils.html) - a new method for implementing dynamic control over login session expiration. Learn more in the [Control Session Expiration](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/416ffb2e70b21014bbc5a10ce4041860.html) guide.
-* [GSRequest.send](https://help.sap.com/docs/link-disclaimer?site=http%3A%2F%2Fwikifiles.gigya.com%2FSDKs%2FJava%2Fdoc%2Fcom%2Fgigya%2Fsocialize%2FGSRequest.html%23send%28int%29)(int timeoutMS) - a new method (overriding [GSRequest.send](https://help.sap.com/docs/link-disclaimer?site=http%3A%2F%2Fwikifiles.gigya.com%2FSDKs%2FJava%2Fdoc%2Fcom%2Fgigya%2Fsocialize%2FGSRequest.html%23send%28com.gigya.socialize.GSResponseListener%29)()) that receives a timeout parameter. This parameter gives the option to set a response timeout.
+* [GSRequest.send](https://help.sap.com/docs/link-disclaimer?site=http%3A%2F%2Fwikifiles.gigya.com%2FSDKs%2FJava%2Fdoc%2Fcom%2Fgigya%2Fsocialize%2FGSRequest.html%23send%28int%29)(int timeoutMS) - a new method (overriding [GSRequest.send](https://help.sap.com/docs/link-disclaimer?site=http%3A%2F%2Fwikifiles.gigya.com%2FSDKs%2FJava%2Fdoc%2Fcom%2Fgigya%2Fsocialize%2FGSRequest.html%23send%28com.gigya.socialize.GSResponseListener%29)()) that receives a _**timeout**_ parameter. This parameter gives the option to set a response timeout.
 * [GSRequest.send](https://help.sap.com/docs/link-disclaimer?site=http%3A%2F%2Fwikifiles.gigya.com%2FSDKs%2FJava%2Fdoc%2Fcom%2Fgigya%2Fsocialize%2FGSRequest.html%23send%28com.gigya.socialize.GSResponseListener%29)([GSResponseListener](https://help.sap.com/docs/link-disclaimer?site=http%3A%2F%2Fwikifiles.gigya.com%2FSDKs%2FJava%2Fdoc%2Fcom%2Fgigya%2Fsocialize%2FGSResponseListener.html) listener), [GSRequest.send](https://help.sap.com/docs/link-disclaimer?site=http%3A%2F%2Fwikifiles.gigya.com%2FSDKs%2FJava%2Fdoc%2Fcom%2Fgigya%2Fsocialize%2FGSRequest.html%23send%28com.gigya.socialize.GSResponseListener%29)([GSResponseListener](https://help.sap.com/docs/link-disclaimer?site=http%3A%2F%2Fwikifiles.gigya.com%2FSDKs%2FJava%2Fdoc%2Fcom%2Fgigya%2Fsocialize%2FGSResponseListener.html) listener, java.lang.Object context) - new methods (overriding GSRequest.send()) for sending a request asynchronously.
 
 ## Version 2.14.1 - 17 Oct 2011
@@ -76,4 +76,34 @@ Enabled GZIP compression.
 * Improved nonce generator to handle rare case of subsequent calls generating same nonce.
 
 ## Version 2.13.4 - 9 Aug 2011
->Note:
+>**Note:**
+>This version is not backwards compatible. You may need to make minor changes in your code, if you are upgrading from a former version. Please follow the _migration instruction_ below. Upgrading to this version is required, if you wish to integrate Gigya's Game Mechanics or the Gigya Cloud Storage platform.
+
+* **GSDictionary** class is **deprecated**, and is replaced by the following new classes:
+* [GSObject](https://help.sap.com/docs/link-disclaimer?site=http%3A%2F%2Fwikifiles.gigya.com%2FSDKs%2FJava%2Fdoc%2Fcom%2Fgigya%2Fsocialize%2FGSObject.html) - New class, used for passing parameters, for example when issuing requests or receiving response data.
+* [GSArray](https://help.sap.com/docs/link-disclaimer?site=http%3A%2F%2Fwikifiles.gigya.com%2FSDKs%2FJava%2Fdoc%2Fcom%2Fgigya%2Fsocialize%2FGSArray.html) - New class, used for passing Arrays, for example when issuing requests or receiving response data.
+
+### Migration Instruction
+
+Search for all instances of GSDictionary class in your code. Replace each **GSDictionary** instance with [GSObject](https://help.sap.com/docs/link-disclaimer?site=http%3A%2F%2Fwikifiles.gigya.com%2FSDKs%2FJava%2Fdoc%2Fcom%2Fgigya%2Fsocialize%2FGSObject.html), and each **GSDictionary[]** (array) with [GSArray](https://help.sap.com/docs/link-disclaimer?site=http%3A%2F%2Fwikifiles.gigya.com%2FSDKs%2FJava%2Fdoc%2Fcom%2Fgigya%2Fsocialize%2FGSArray.html). For example:
+
+### Old Code (using GSDictionary):
+
+```
+// Publish User Action
+// Defining the userAction parameter
+GSDictionary userAction = new GSDictionary();
+userAction.put("title", "This is my title");
+userAction.put("userMessage", "This is my user message");
+userAction.put("description", "This is my description");
+userAction.put("linkBack", "http://google.com");
+GSDictionary[] mediaItems = new GSDictionary[1];
+mediaItems[0] = new GSDictionary("{\"src\":\"http://www.f2h.co.il/logo.jpg\", \"href\":\"http://www.f2h.co.il\",\"type\":\"image\"}");
+userAction.put("mediaItems", mediaItems);
+// Sending 'socialize.publishUserAction' request
+GSRequest request = new GSRequest("PUT-YOUR-APIKEY-HERE", "PUT-YOUR-SECRET-KEY-HERE", "socialize.publishUserAction");
+request.setParam("userAction", userAction); // set the "userAction" parameter
+request.setParam("uid", "PUT-UID-HERE"); // set the "uid" parameter to user's ID
+// Sending 'socialize.publishUserAction' request
+GSResponse response = request.send();
+```
