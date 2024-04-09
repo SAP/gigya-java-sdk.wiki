@@ -107,3 +107,59 @@ request.setParam("uid", "PUT-UID-HERE"); // set the "uid" parameter to user's ID
 // Sending 'socialize.publishUserAction' request
 GSResponse response = request.send();
 ```
+
+### New Code (using GSObject and GSArray):
+
+```
+// Publish User Action
+// Defining the userAction parameter
+GSObject userAction = new GSObject();
+userAction.put("title", "This is my title");
+userAction.put("userMessage", "This is my user message");
+userAction.put("description", "This is my description");
+userAction.put("linkBack", "http://google.com");
+GSArray mediaItems = new GSArray();
+mediaItems.add(new GSObject("{\"src\":\"http://www.f2h.co.il/logo.jpg\", \"href\":\"http://www.f2h.co.il\",\"type\":\"image\"}"));
+userAction.put("mediaItems", mediaItems);
+// Sending 'socialize.publishUserAction' request
+GSRequest request = new GSRequest("PUT-YOUR-APIKEY-HERE", "PUT-YOUR-SECRET-KEY-HERE", "socialize.publishUserAction");
+request.setParam("userAction", userAction); // set the "userAction" parameter
+request.setParam("uid", "PUT-UID-HERE"); // set the "uid" parameter to user's ID
+// Sending 'socialize.publishUserAction' request
+GSResponse response = request.send();
+```
+
+### New Code (using GSObject and GSArray):
+
+``` 
+// Publish User Action
+// Defining the userAction parameter
+GSObject userAction = new GSObject();
+userAction.put("title", "This is my title");
+userAction.put("userMessage", "This is my user message");
+userAction.put("description", "This is my description");
+userAction.put("linkBack", "http://google.com");
+GSArray mediaItems = new GSArray();
+mediaItems.add(new GSObject("{\"src\":\"http://www.f2h.co.il/logo.jpg\", \"href\":\"http://www.f2h.co.il\",\"type\":\"image\"}"));
+userAction.put("mediaItems", mediaItems);
+// Sending 'socialize.publishUserAction' request
+GSRequest request = new GSRequest("PUT-YOUR-APIKEY-HERE", "PUT-YOUR-SECRET-KEY-HERE", "socialize.publishUserAction");
+request.setParam("userAction", userAction); // set the "userAction" parameter
+request.setParam("uid", "PUT-UID-HERE"); // set the "uid" parameter to user's ID
+// Sending 'socialize.publishUserAction' request
+GSResponse response = request.send();
+```
+
+## Version 2.13.1 - 29 June 2011
+
+* Fix for timestamp correction when device's local is not English
+* Automatic logging of response if errorCode != 0
+* To request permission for logged-in user, call addConnection, pass the required permission and set getPerms to 1
+
+## Version 2.13 - 26 June 2011
+
+* Added a new parameter canceled in the onClose event of showLoginUI and showAddConnectionUI. When the parameter is 'true' it indicates the UI was closed due to user canceling the operation.
+* Login and addConnection will return GSResponse with errorCode 200001, when users cancels the operation.
+* The SDKs can now automatically compensate for when the mobile device's clock is not synchronized.
+* When sending a request, if **useHTTPS** is set to 'true', the request is not signed and the secret key is passed instead - this saves CPU of calculating signature, since it's secured by HTTPS.
+* The SDK parameter sent to the server includes the SDK version: e.g. "iphone_2.13", "android_2.13", etc.
