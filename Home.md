@@ -1,4 +1,4 @@
-# Java REST SDK
+# JAVA REST SDK
 
 The Java SDK provides an interface for the SAP Customer Data Cloud API. The library makes it simple to integrate SAP Customer Data Cloud services in your Java project.
 
