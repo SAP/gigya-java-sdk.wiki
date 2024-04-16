@@ -15,7 +15,7 @@ If you are upgrading from a former version, make sure to read the SDK's [Change 
 1. [Obtain SAP Customer Data Cloud's APIKey and Secret key](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4161e13770b21014bbc5a10ce4041860.html#topicID2__Obtaining_API_Key)
 2. [Log in the User](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4161e13770b21014bbc5a10ce4041860.html#topicID2__Logging_in_the_User)
 3. [Use SAP Customer Data Cloud's API - Send Requests](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4161e13770b21014bbc5a10ce4041860.html#topicID2__Sending_Requests)
-4. [Optional - Incorporate security measures](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4161e13770b21014bbc5a10ce4041860.html#topicID2__Opt_Incorporating_Security_Measures)
+4. [Incorporate security measures](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4161e13770b21014bbc5a10ce4041860.html#topicID2__Opt_Incorporating_Security_Measures)
 
 ## Obtaining SAP Customer Data Cloud's API Key and Secret Key
 
