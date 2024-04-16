@@ -2,20 +2,18 @@
 
 The Java SDK provides an interface for the SAP Customer Data Cloud API. The library makes it simple to integrate SAP Customer Data Cloud services in your Java project.
 
-This document is a practical step-by-step guide for programmers who wish to integrate the SAP Customer Data Cloud service into their Java project. Follow the steps below to get started, and use the [Reference Library](tbd) while implementing.
+This document is a practical step-by-step guide for programmers who wish to integrate the SAP Customer Data Cloud service into their Java project. Follow the steps below to get started, and use the Reference Library while implementing.
 
 ## Library Guide
 
 Follow these steps to integrate this library in your Java application.
 
-Download the SDK JAR file.
-
-If you are upgrading from a former version, make sure to read the SDK's [Change Log](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4161a86f70b21014bbc5a10ce4041860.html). You can download the binary alone, or a package including sources and JavaDoc from here: [SAP Customer Data Cloud Developer Downloads](https://help.sap.com/docs/link-disclaimer?site=https%3A%2F%2Fdownloads.gigya.com%2Flist).
+Download the SDK JAR file from here.
 
 
 ## Obtaining SAP Customer Data Cloud's API Key and Secret Key
 
-Making API calls requires an **API Key** and a **Secret Key** that are obtained from the [Dashboard](https://help.sap.com/docs/link-disclaimer?site=https%3A%2F%2Fconsole.gigya.com) section on the SAP Customer Data Cloud website. The **Secret Key** must be kept secret and never transmitted to an untrusted client or over insecure networks. The **API Key** and the **Secret Key** are required parameters in each request (further ahead in this document you will find guidance for sending requests).
+Making API calls requires an **API Key** and a **Secret Key** that are obtained from the Dashboard section on the SAP Customer Data Cloud website. The **Secret Key** must be kept secret and never transmitted to an untrusted client or over insecure networks. The **API Key** and the **Secret Key** are required parameters in each request (further ahead in this document you will find guidance for sending requests).
 
 ## Logging in the User
 
@@ -27,7 +25,7 @@ To learn more about the login process, see [Social Login](https://help.sap.com/d
 
 ## Sending a Request
 
-After you have logged in the user, you may use the GSRequest class to access the user profile and perform various activities, see [Reference Library](https://help.sap.com/doc/bc5e28aacc3843b983c866140f2c7c09/GIGYA/en-US/index.html) for more information. This is implemented using GSRequest's send method. The following code sends a request to retrieve the current user's account details.
+After you have logged in the user, you may use the GSRequest class to access the user profile and perform various activities, see Reference Library for more information. This is implemented using GSRequest's send method. The following code sends a request to retrieve the current user's account details.
 
 ## Sample Requests
 
